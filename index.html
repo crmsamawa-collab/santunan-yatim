@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saku Yatim - Sistem Santunan & Portal Donatur Tetap</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-16 md:pb-0">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="bg-emerald-700 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-2 rounded-lg text-emerald-700">
+                    <i class="fa-solid fa-hands-holding-child text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">Saku Yatim</h1>
+                    <p class="text-xs text-emerald-100">Ikhtiar Bersama Berbagi Kebaikan</p>
+                </div>
+            </div>
+            
+            <!-- Role Selector & Tab Links -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span class="text-xs text-emerald-200">Portal Akses:</span>
+                <div class="bg-emerald-800 p-1 rounded-lg flex space-x-1 text-xs">
+                    <button onclick="switchRole('donatur')" id="role-btn-donatur" class="px-2.5 py-1 rounded font-semibold transition-all bg-white text-emerald-800 shadow-sm">
+                        <i class="fa-solid fa-circle-dollar-to-slot mr-1"></i>Umum
+                    </button>
+                    <button onclick="switchRole('member')" id="role-btn-member" class="px-2.5 py-1 rounded font-semibold transition-all text-emerald-200 hover:text-white">
+                        <i class="fa-solid fa-circle-user mr-1"></i>Donatur Tetap
+                    </button>
+                    <button onclick="switchRole('admin')" id="role-btn-admin" class="px-2.5 py-1 rounded font-semibold transition-all text-emerald-200 hover:text-white">
+                        <i class="fa-solid fa-user-gear mr-1"></i>Sistem Admin
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sub-navbar dinamis -->
+        <div class="bg-emerald-800 text-white border-t border-emerald-600/30">
+            <div class="max-w-7xl mx-auto px-4 py-1.5 flex justify-start space-x-2 overflow-x-auto" id="sub-navbar">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 mb-12">
+        
+        <!-- ========================================================================= -->
+        <!-- ======================== PORTAL 1: DONATUR UMUM ========================= -->
+        <!-- ========================================================================= -->
+        <div id="portal-donatur" class="space-y-6">
+            <!-- Hero Donatur -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-2xl p-6 text-white shadow-md relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 translate-x-10 translate-y-10">
+                    <i class="fa-solid fa-heart text-[15rem]"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-emerald-500/30 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider font-mono">Sedekah Jariyah</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-2">Sedikit dari Kita, Berarti Besar Bagi Mereka</h2>
+                    <p class="text-emerald-100 text-sm mt-2">Program santunan bulanan anak yatim piatu. Donasi dikelola secara transparan dan dipisahkan secara ketat untuk kebutuhan Amplop Saku & Konsumsi Acara Doa Bersama.</p>
+                </div>
+            </div>
+
+            <!-- Ringkasan Donasi & Kebutuhan Kas Terbuka -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Kas 1: Santunan Amplop -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-emerald-100"><i class="fa-solid fa-envelope-open-text text-5xl"></i></div>
+                    <div class="relative z-10">
+                        <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">KAS 1: KHUSUS AMPLOP SAKU</span>
+                        <h3 class="text-3xl font-extrabold text-slate-800 mt-3" id="pub-kas-santunan">Rp 0</h3>
+                        <p class="text-sm text-slate-500 mt-1" id="pub-target-santunan">Kebutuhan Bulan Ini: Rp 0</p>
+                        
+                        <div class="w-full bg-slate-100 rounded-full h-3 mt-4">
+                            <div id="pub-bar-santunan" class="bg-emerald-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-slate-400 mt-2">
+                            <span id="pub-percent-santunan">0% Terpenuhi</span>
+                            <span>Murni untuk diserahkan langsung ke anak yatim</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kas 2: Konsumsi & Snack -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="absolute right-4 top-4 text-amber-100"><i class="fa-solid fa-cookie-bite text-5xl"></i></div>
+                    <div class="relative z-10">
+                        <span class="bg-amber-50 text-amber-700 text-xs font-bold px-2.5 py-1 rounded-full uppercase">KAS 2: KONSUMSI & ACARA</span>
+                        <h3 class="text-3xl font-extrabold text-slate-800 mt-3" id="pub-kas-konsumsi">Rp 0</h3>
+                        <p class="text-sm text-slate-500 mt-1" id="pub-target-konsumsi">Kebutuhan Bulan Ini: Rp 0</p>
+                        
+                        <div class="w-full bg-slate-100 rounded-full h-3 mt-4">
+                            <div id="pub-bar-konsumsi" class="bg-amber-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-slate-400 mt-2">
+                            <span id="pub-percent-konsumsi">0% Terpenuhi</span>
+                            <span>Nasi box, snack box, air minum & operasional doa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Pendaftaran Donasi Mandiri -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-heart-circle-plus text-rose-500 mr-2"></i> Formulir Komitmen Donasi
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Silakan isi formulir ini untuk berpartisipasi dalam santunan bulan ini.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Sisi Kiri Formulir -->
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nama Donatur</label>
+                                <input type="text" id="don-input-nama" placeholder="Tulis nama Anda / komunitas" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                <div class="mt-2 flex items-center">
+                                    <input type="checkbox" id="don-chk-anonim" onchange="toggleAnonimInput(this)" class="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500">
+                                    <label for="don-chk-anonim" class="ml-2 text-xs text-slate-500 select-none cursor-pointer font-medium">Sembunyikan Nama Anda (Sebagai <b>Hamba Allah</b>)</label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Kategori Donatur</label>
+                                <select id="don-select-kategori" onchange="toggleKategoriDonasi()" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white font-medium">
+                                    <option value="Sesekali">Sekali Saja (Insidental)</option>
+                                    <option value="Tetap">Donatur Tetap (Rutin Bulanan)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Grup Input Khusus Donatur Tetap -->
+                        <div id="don-tetap-fields" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-emerald-50/50 rounded-xl border border-emerald-100">
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-800 uppercase mb-1">Sifat Nominal Bulanan</label>
+                                <select id="don-input-sifat" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                                    <option value="Tetap">Sama Setiap Bulan (Tetap)</option>
+                                    <option value="Fleksibel">Bisa Berubah-Ubah (Fleksibel)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-800 uppercase mb-1">Target Tanggal Transfer Rutin</label>
+                                <select id="don-input-tgl-komitmen" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                                    <option value="1">Setiap Tanggal 1</option>
+                                    <option value="5">Setiap Tanggal 5</option>
+                                    <option value="10">Setiap Tanggal 10</option>
+                                    <option value="15">Setiap Tanggal 15</option>
+                                    <option value="20">Setiap Tanggal 20</option>
+                                    <option value="25">Setiap Tanggal 25</option>
+                                    <option value="28">Setiap Tanggal 28</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nomor WhatsApp Anda</label>
+                                <input type="text" id="don-input-hp" placeholder="Contoh: 6281234567xxx (Awali dengan kode negara)" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                <p class="text-[10px] text-slate-400 mt-1">Gunakan nomor aktif untuk masuk ke <b>Portal Anggota Donatur Tetap</b> nantinya.</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Alokasi Kas Donasi</label>
+                                <select id="don-select-alokasi" onchange="adjustDonaturHelpText()" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+                                    <option value="Santunan">Kas 1: Santunan Amplop Uang (Khusus Anak)</option>
+                                    <option value="Konsumsi">Kas 2: Nasi Box / Snack / Air Mineral</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Nilai / Jumlah Donasi (Rp)</label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-2.5 text-slate-400 font-medium text-sm">Rp</span>
+                                    <input type="number" id="don-input-nominal" placeholder="Contoh: 100000" class="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Metode Penyaluran Donasi</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <label class="border-2 border-emerald-500 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-emerald-50/20 text-xs" id="lbl-pay-tf">
+                                        <input type="radio" name="don-payment" value="Transfer" checked onchange="togglePaymentMethod('Transfer')" class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
+                                        <span class="ml-2 font-bold text-slate-800">Transfer</span>
+                                    </label>
+                                    <label class="border border-slate-200 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-slate-50 text-xs" id="lbl-pay-cash">
+                                        <input type="radio" name="don-payment" value="Tunai" onchange="togglePaymentMethod('Tunai')" class="mt-0.5 text-emerald-600 focus:ring-emerald-500">
+                                        <span class="ml-2 font-bold text-slate-800">Tunai (WA)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/50">
+                            <label class="block text-xs font-bold text-amber-800 uppercase mb-1 flex items-center">
+                                <i class="fa-solid fa-hands-praying mr-1.5 text-amber-600"></i> Kirim Doa Arwah (Ahli Kubur)
+                            </label>
+                            <span class="text-[11px] text-amber-700 block mb-2">Tuliskan nama-nama keluarga atau orang tua Anda yang telah meninggal dunia agar dibacakan khusus saat Yasinan:</span>
+                            <textarea id="don-input-doa" rows="2" placeholder="Contoh: Almarhum Bapak Slamet bin Karyo, Almarhumah Ibu Aminah binti Subandono" class="w-full px-3.5 py-2 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white text-sm text-slate-800 placeholder-slate-400"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Sisi Kanan: Panduan Rekening & Kontak Admin -->
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200/60 flex flex-col justify-between">
+                        <!-- Petunjuk Transfer -->
+                        <div id="payment-tf-guide" class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                <i class="fa-solid fa-building-columns text-emerald-600 mr-2"></i> Rekening Resmi Penerimaan
+                            </h4>
+                            <div class="space-y-2">
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+                                    <p class="text-[9px] text-slate-400 uppercase font-bold">BANK SYARIAH INDONESIA (BSI)</p>
+                                    <p class="text-sm font-bold text-emerald-800">712 3456 789</p>
+                                    <p class="text-[10px] text-slate-500">a.n. Saku Yatim Mandiri</p>
+                                </div>
+                                <div class="bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
+                                    <p class="text-[9px] text-slate-400 uppercase font-bold">BANK CENTRAL ASIA (BCA)</p>
+                                    <p class="text-sm font-bold text-emerald-800">890 1234 567</p>
+                                    <p class="text-[10px] text-slate-500">a.n. Kordinator Saku Yatim</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Bukti Upload -->
+                            <div class="pt-1">
+                                <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Unggah Bukti Transfer</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-300 border-dashed rounded-xl cursor-pointer hover:bg-slate-100/50 transition">
+                                        <div class="flex flex-col items-center justify-center pt-3 pb-3 text-center px-2">
+                                            <i class="fa-solid fa-cloud-arrow-up text-slate-400 text-lg mb-1"></i>
+                                            <p class="text-[11px] text-slate-500 font-medium" id="lbl-file-name">Pilih struk/SS transfer</p>
+                                        </div>
+                                        <input type="file" id="don-input-bukti" class="hidden" onchange="handleFileSelected(this)">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Petunjuk Tunai / Cash -->
+                        <div id="payment-cash-guide" class="hidden space-y-4">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center">
+                                <i class="fa-solid fa-people-carry-box text-emerald-600 mr-2"></i> Penyerahan Tunai Mandiri
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Donasi Anda dapat diserahkan langsung secara tunai ke sekretariat atau Anda dapat menjadwalkan penjemputan oleh tim koordinasi kami.
+                            </p>
+                            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-800">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i> Harap konfirmasi agar nama almarhum Anda segera masuk daftar cetak pendoa.
+                            </div>
+                            <a id="btn-wa-tunai" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-xl text-xs flex items-center justify-center space-x-2 transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Hubungi Kordinator (WA)</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-200">
+                            <button onclick="submitDonaturDonasi()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition shadow">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Komitmen Donasi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Laporan Transparansi Publik -->
+            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-lg flex items-center">
+                            <i class="fa-solid fa-receipt text-emerald-600 mr-2"></i> Laporan Transparansi Keuangan Terbuka
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Riwayat lengkap donatur yang telah diverifikasi dan dikonfirmasi oleh Admin.</p>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs">
+                        <span class="inline-block w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span class="text-slate-500 font-medium">Santunan</span>
+                        <span class="inline-block w-3 h-3 rounded-full bg-amber-500 ml-2"></span>
+                        <span class="text-slate-500 font-medium">Konsumsi</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100 text-slate-400 uppercase text-xs font-semibold">
+                                <th class="p-4">Tanggal</th>
+                                <th class="p-4">Donatur</th>
+                                <th class="p-4">Kategori</th>
+                                <th class="p-4">Alokasi Kas</th>
+                                <th class="p-4">Jumlah Donasi</th>
+                                <th class="p-4">Keluarga Almarhum Yang Didoakan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pub-table-donasi" class="divide-y divide-slate-100 text-sm text-slate-600">
+                            <!-- JS Injected rows -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="pub-donasi-empty" class="hidden p-8 text-center text-slate-400">
+                    <i class="fa-solid fa-folder-open text-4xl mb-3 block"></i>
+                    <p class="font-medium text-slate-600">Belum ada donasi terkonfirmasi bulan ini.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ==================== PORTAL 2: KHUSUS DONATUR TETAP ===================== -->
+        <!-- ========================================================================= -->
+        <div id="portal-member" class="hidden space-y-6">
+            
+            <!-- LAYAR VERIFIKASI / LOGIN DONATUR TETAP -->
+            <div id="member-login-box" class="max-w-md mx-auto bg-white p-8 rounded-2xl border border-slate-100 shadow-md space-y-6 my-12">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex p-4 bg-emerald-50 rounded-full text-emerald-600 text-3xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-800">Portal Khusus Donatur Tetap</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">Masukkan nomor WhatsApp terdaftar Anda untuk melihat riwayat transaksi pribadi dan masuk ke forum diskusi kebaikan.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">No. WhatsApp Anggota</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-slate-400"><i class="fa-solid fa-phone"></i></span>
+                            <input type="text" id="member-login-wa" placeholder="Contoh: 628111222333" class="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1.5"><i class="fa-solid fa-info-circle mr-1 text-blue-500"></i>Gunakan nomor demo <b>628111222333</b> atau <b>6281299887766</b> untuk mencoba.</p>
+                    </div>
+
+                    <button onclick="verifyMemberLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Verifikasi & Masuk Portal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DASHBOARD ANGGOTA DONATUR TETAP (TAMPIL SESUDAH LOGIN) -->
+            <div id="member-dashboard" class="hidden space-y-6">
+                <!-- Member Welcome Banner -->
+                <div class="bg-gradient-to-r from-teal-800 to-emerald-800 text-white p-6 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-teal-500/30 text-teal-200 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Anggota Aktif Saku Yatim</span>
+                        </div>
+                        <h2 class="text-2xl font-extrabold mt-2">Ahlan Wa Sahlan, <span id="m-welcome-name">Donatur</span>!</h2>
+                        <p class="text-teal-200 text-xs mt-1" id="m-welcome-sub">Terima kasih atas keistiqamahan Anda menyantuni anak yatim.</p>
+                    </div>
+                    <button onclick="logoutMember()" class="bg-teal-900/60 hover:bg-rose-950/60 hover:text-rose-300 text-teal-100 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Keluar Portal</span>
+                    </button>
+                </div>
+
+                <!-- Sub-navigasi Member -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Kiri: Info Komitmen & Riwayat Donasi Pribadi -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- Kartu Komitmen Saat Ini -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center border-b border-slate-100 pb-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>Status Komitmen Rutin Anda
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4 text-xs">
+                                <div>
+                                    <p class="text-slate-400 font-semibold">KOMITMEN BULANAN</p>
+                                    <p class="text-lg font-extrabold text-emerald-800 mt-1" id="m-komitmen-nominal">Rp 0</p>
+                                </div>
+                                <div>
+                                    <p class="text-slate-400 font-semibold">TANGGAL TAGIH</p>
+                                    <p class="text-base font-extrabold text-slate-700 mt-1" id="m-komitmen-tgl">Tanggal -</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-100 flex items-center justify-between">
+                                <span class="font-medium">Status Bulan Ini:</span>
+                                <span class="font-bold flex items-center" id="m-status-lunas-badge">
+                                    <!-- Diisi JS -->
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Riwayat Transaksi Pribadi -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col h-[350px]">
+                            <h4 class="font-bold text-slate-800 text-sm flex items-center border-b border-slate-100 pb-3 mb-3">
+                                <i class="fa-solid fa-clock-rotate-left text-teal-600 mr-2"></i>Riwayat Transaksi Pribadi
+                            </h4>
+                            <div class="flex-grow overflow-y-auto space-y-2 pr-1" id="member-personal-history">
+                                <!-- Diisi otomatis oleh JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Forum Diskusi Kebaikan (Chat Room) -->
+                    <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col h-[520px] overflow-hidden">
+                        <!-- Header Chat -->
+                        <div class="bg-slate-50 p-4 border-b border-slate-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-emerald-100 text-emerald-700 p-2 rounded-full text-base">
+                                    <i class="fa-solid fa-comments"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm">Forum Diskusi Kebaikan</h4>
+                                    <p class="text-[10px] text-emerald-600 font-semibold flex items-center"><span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>Aktif: Donatur Tetap & Pengurus</p>
+                                </div>
+                            </div>
+                            <span class="text-[10px] bg-slate-200 text-slate-600 px-2 py-1 rounded-full font-mono">Simpan Lokal</span>
+                        </div>
+
+                        <!-- Chat Messages List -->
+                        <div class="flex-grow p-4 overflow-y-auto bg-slate-50/50 space-y-3" id="chat-messages-container">
+                            <!-- Diisi JS -->
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="p-3 border-t border-slate-100 bg-white">
+                            <div class="flex items-center space-x-2">
+                                <input type="text" id="chat-input-text" placeholder="Ketik pesan Anda di forum kebaikan ini..." class="flex-grow px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                <button onclick="sendChatMessage()" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 px-4 rounded-xl transition shadow-xs flex items-center justify-center">
+                                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ======================== PORTAL 3: SISTEM ADMIN ========================= -->
+        <!-- ========================================================================= -->
+        <div id="portal-admin" class="hidden space-y-6">
+            
+            <!-- ADMIN VIEW: TAB DASHBOARD -->
+            <div id="adm-view-dashboard" class="adm-section space-y-6">
+                <!-- Info Header -->
+                <div class="bg-emerald-800 text-white p-6 rounded-2xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold flex items-center">
+                            <i class="fa-solid fa-user-shield mr-2 text-emerald-400"></i> Dasbor Utama Pengelola
+                        </h2>
+                        <p class="text-emerald-200 text-xs mt-1">Anda masuk sebagai pengelola internal. Lakukan pengelolaan database anak, verifikasi donasi, dan kontrol acara doa dari sini.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleModal('modal-add-yatim', true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 shadow-sm">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Tambah Anak Yatim</span>
+                        </button>
+                        <button onclick="toggleModal('modal-add-donasi', true)" class="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                            <span>Catat Donasi Manual</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Stats Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-children text-2xl"></i></div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Anak Yatim</p>
+                            <h3 class="text-2xl font-extrabold text-slate-800" id="adm-stat-yatim">0</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Terdaftar di database</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="p-3 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-money-bill-transfer text-2xl"></i></div>
+                        <div class="flex-grow">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kas Santunan (Amplop)</p>
+                            <h3 class="text-2xl font-extrabold text-slate-800" id="adm-stat-santunan">Rp 0</h3>
+                            <p class="text-[10px] text-slate-500 mt-0.5" id="adm-stat-santunan-target">Target: Rp 0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="p-3 bg-amber-50 text-amber-600 rounded-lg"><i class="fa-solid fa-cookie-bite text-2xl"></i></div>
+                        <div class="flex-grow">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Kas Konsumsi & Acara</p>
+                            <h3 class="text-2xl font-extrabold text-slate-800" id="adm-stat-konsumsi">Rp 0</h3>
+                            <p class="text-[10px] text-slate-500 mt-0.5" id="adm-stat-konsumsi-target">Target: Rp 0</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex items-center space-x-4">
+                        <div class="p-3 bg-rose-50 text-rose-600 rounded-lg"><i class="fa-solid fa-receipt text-2xl"></i></div>
+                        <div>
+                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Donasi Tertunda</p>
+                            <h3 class="text-2xl font-extrabold text-slate-800 text-rose-600" id="adm-stat-pending">0</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Butuh Verifikasi Admin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verifikasi Donasi Tertunda (Jika Ada) -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden" id="card-pending-verify">
+                    <div class="p-4 bg-rose-50 text-rose-800 border-b border-rose-100 flex items-center justify-between">
+                        <span class="font-bold text-sm flex items-center"><i class="fa-solid fa-circle-exclamation mr-2"></i> Konfirmasi Transfer / Penyerahan Donatur Baru</span>
+                        <span class="bg-rose-600 text-white text-xs px-2.5 py-0.5 rounded-full font-bold" id="badge-pending-count">0</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-100 text-slate-400 uppercase text-xs font-semibold">
+                                    <th class="p-4">Donatur & HP</th>
+                                    <th class="p-4">Alokasi & Jumlah</th>
+                                    <th class="p-4">Metode</th>
+                                    <th class="p-4">Bukti / Catatan</th>
+                                    <th class="p-4 text-right">Aksi Konfirmasi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-table-pending" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Panduan Standar Kebutuhan Santunan -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center">
+                        <i class="fa-solid fa-sliders text-emerald-600 mr-2"></i> Pengaturan Nilai Kebutuhan per Anak Yatim
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Kas 1: Amplop Saku per Anak (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-slate-400 font-medium text-sm">Rp</span>
+                                <input type="number" id="cfg-amplop-adm" value="50000" onchange="updateAdminConfig()" class="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase mb-2">Kas 2: Estimasi Konsumsi per Anak (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-3.5 top-2.5 text-slate-400 font-medium text-sm">Rp</span>
+                                <input type="number" id="cfg-konsumsi-adm" value="30000" onchange="updateAdminConfig()" class="w-full pl-10 pr-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN VIEW: TAB DATABASE ANAK YATIM -->
+            <div id="adm-view-yatim" class="adm-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800">Manajemen Data Anak Yatim</h3>
+                        <p class="text-slate-500 text-sm">Input data, hubungi wali, pantau kehadiran, serta bagikan amplop dan makanan di sini.</p>
+                    </div>
+                    <button onclick="toggleModal('modal-add-yatim', true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center space-x-2 shadow-sm self-start sm:self-auto">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Tambah Anak Baru</span>
+                    </button>
+                </div>
+
+                <!-- Database Table -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="p-4 bg-slate-50 border-b border-slate-100 flex flex-col sm:flex-row justify-between gap-3">
+                        <div class="relative flex-grow max-w-md">
+                            <span class="absolute left-3.5 top-2.5 text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" id="search-yatim-adm" oninput="renderAdminYatimTable()" placeholder="Cari nama anak atau alamat..." class="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="resetAbsenSemua()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                                <i class="fa-solid fa-arrow-rotate-left mr-1"></i> Reset Absen & Santunan
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-100 text-slate-400 uppercase text-xs font-semibold">
+                                    <th class="p-4">Nama Anak</th>
+                                    <th class="p-4">Usia / Sekolah</th>
+                                    <th class="p-4">Wali & Kontak</th>
+                                    <th class="p-4 text-center">Kehadiran</th>
+                                    <th class="p-4 text-center">Penyerahan Hak</th>
+                                    <th class="p-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-table-yatim" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN VIEW: TAB DATA DONASI -->
+            <div id="adm-view-donasi" class="adm-section hidden space-y-6">
+                <!-- Tab Menu Riwayat Donasi & Donatur Tetap -->
+                <div class="flex border-b border-slate-200 space-x-4">
+                    <button onclick="switchDonasiSubTab('riwayat')" id="subtab-btn-riwayat" class="pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700">
+                        <i class="fa-solid fa-receipt mr-1.5"></i>Semua Transaksi Donasi
+                    </button>
+                    <button onclick="switchDonasiSubTab('tetap')" id="subtab-btn-tetap" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-arrows-spin mr-1.5"></i>Manajemen Donatur Tetap
+                    </button>
+                    <button onclick="switchDonasiSubTab('diskusi')" id="subtab-btn-diskusi" class="pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-comments mr-1.5"></i>Ruang Diskusi Obrolan
+                    </button>
+                </div>
+
+                <!-- Subtab 1: Riwayat Transaksi -->
+                <div id="adm-subview-riwayat" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Log Penggalangan Donasi Keseluruhan</h3>
+                            <p class="text-slate-500 text-xs">Pantau daftar seluruh donasi masuk baik yang sudah dikonfirmasi maupun ditunda.</p>
+                        </div>
+                        <button onclick="toggleModal('modal-add-donasi', true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center space-x-1.5 shadow-sm self-start sm:self-auto">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Input Donasi Manual</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-100 text-slate-400 uppercase text-xs font-semibold">
+                                        <th class="p-4">Tanggal</th>
+                                        <th class="p-4">Donatur</th>
+                                        <th class="p-4">Kategori Keanggotaan</th>
+                                        <th class="p-4">Alokasi Kas</th>
+                                        <th class="p-4">Jumlah</th>
+                                        <th class="p-4">Metode & Status</th>
+                                        <th class="p-4 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-table-donasi-all" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                    <!-- JS Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab 2: Manajemen Donatur Tetap -->
+                <div id="adm-subview-tetap" class="hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Daftar Komitmen Anggota Donatur Tetap</h3>
+                            <p class="text-slate-500 text-xs">Berikut daftar donatur tetap yang berkomitmen menyumbang bulanan secara berkelanjutan.</p>
+                        </div>
+                        <div class="bg-emerald-50 text-emerald-800 text-xs px-3 py-1.5 rounded-lg border border-emerald-100 font-semibold">
+                            Total Anggota Donatur Tetap: <span id="adm-stat-don-tetap-count" class="font-bold">0</span> Orang
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-100 text-slate-400 uppercase text-xs font-semibold">
+                                        <th class="p-4">Nama Donatur Tetap</th>
+                                        <th class="p-4">No. HP / WA</th>
+                                        <th class="p-4">Komitmen Bulanan</th>
+                                        <th class="p-4">Jadwal Tanggal Tagih</th>
+                                        <th class="p-4 text-center">Status Bulan Ini</th>
+                                        <th class="p-4 text-right">Tindakan Pengingat / Pembayaran</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-table-donatur-tetap" class="divide-y divide-slate-100 text-sm text-slate-600">
+                                    <!-- JS Injected -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtab 3: Ruang Obrolan Diskusi (Sisi Admin) -->
+                <div id="adm-subview-diskusi" class="hidden space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800">Forum Diskusi Kebaikan (Pantauan Admin)</h3>
+                        <p class="text-slate-500 text-xs">Sampaikan informasi, pengumuman, atau balas pertanyaan donatur tetap di sini.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm flex flex-col h-[480px] overflow-hidden">
+                        <div class="flex-grow p-4 overflow-y-auto bg-slate-50/50 space-y-3" id="adm-chat-messages-container">
+                            <!-- Diisi JS -->
+                        </div>
+                        <div class="p-3 border-t border-slate-100 bg-white">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-2 rounded-xl font-bold">Balas sebagai Admin</span>
+                                <input type="text" id="adm-chat-input-text" placeholder="Ketik pesan resmi pengurus di sini..." class="flex-grow px-4 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                <button onclick="sendAdminChatMessage()" class="bg-emerald-700 hover:bg-emerald-800 text-white p-2.5 px-4 rounded-xl transition shadow flex items-center justify-center">
+                                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN VIEW: TAB ACARA DOA (YASIN & TAHLIL) -->
+            <div id="adm-view-acara" class="adm-section hidden space-y-6">
+                <div id="adm-acara-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MOBILE NAVIGATION (FOOTER) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-lg flex justify-around items-center py-2.5 z-50">
+        <!-- Renders dynamically -->
+    </nav>
+
+    <!-- PRINT PREVIEW BOX -->
+    <div id="print-sheet" class="hidden"></div>
+
+    <!-- Alert / Toast Container -->
+    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 text-sm">
+            <span id="toast-icon" class="text-emerald-400"><i class="fa-solid fa-circle-check"></i></span>
+            <span id="toast-message">Pesan sukses</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // =========================== STATE MANAGEMENT ============================
+        // =========================================================================
+        
+        let yatimDatabase = JSON.parse(localStorage.getItem('sy_v4_yatim')) || [
+            { id: "y1", nama: "Ahmad Rizky", usia: 10, sekolah: "SD Kelas 4", alamat: "RT 02/RW 01, Gang Melati", wali: "Ibu Nuraini", hp: "6281234567890", hadir: false, amplopSelesai: false, konsumsiSelesai: false },
+            { id: "y2", nama: "Fatimah Azzahra", usia: 12, sekolah: "SMP Kelas 7", alamat: "RT 05/RW 01, Jl. Anggrek", wali: "Nenek Aminah", hp: "6285678901234", hadir: false, amplopSelesai: false, konsumsiSelesai: false },
+            { id: "y3", nama: "Dika Pratama", usia: 8, sekolah: "SD Kelas 2", alamat: "RT 01/RW 02, Samping Masjid", wali: "Ibu Sulastri", hp: "6289876543210", hadir: false, amplopSelesai: false, konsumsiSelesai: false }
+        ];
+
+        let donasiDatabase = JSON.parse(localStorage.getItem('sy_v4_donasi')) || [
+            { id: "d1", tanggal: "2026-06-20", nama: "Kumpulan Tukang Ojek Pangkalan", hp: "628111222333", alokasi: "Santunan", jumlah: 1500000, metode: "Tunai", keterangan: "Diserahkan langsung ke pengurus pangkalan", doa: "Almarhum Bpk. H. Syarifudin bin Abdul, Almarhumah Ibu Aminah binti Husin", status: "Dikonfirmasi", bukti: null, kategori: "Tetap", sifat: "Tetap", tglKomitmen: "5" },
+            { id: "d2", tanggal: "2026-06-22", nama: "Ibu Amanda", hp: "6281299887766", alokasi: "Konsumsi", jumlah: 500000, metode: "Transfer", keterangan: "Transfer M-Banking", doa: "Almarhumah Fatimah binti Sholeh", status: "Dikonfirmasi", bukti: "struk_dummy.png", kategori: "Tetap", sifat: "Fleksibel", tglKomitmen: "25" },
+            { id: "d3", tanggal: "2026-06-24", nama: "Toko Sembako Berkah", hp: "628222333444", alokasi: "Konsumsi", jumlah: 300000, metode: "Tunai", keterangan: "Sumbangan dibelikan snack kotak", doa: "Almarhum Haji Rustam bin Malik", status: "Dikonfirmasi", bukti: null, kategori: "Sesekali", sifat: "", tglKomitmen: "" }
+        ];
+
+        let chatDatabase = JSON.parse(localStorage.getItem('sy_v4_chats')) || [
+            { id: "c1", senderName: "Kordinator Saku Yatim", senderRole: "Admin", senderHp: "", message: "Assalamualaikum wr. wb. Bapak/Ibu Donatur Tetap yang dirahmati Allah. Insya Allah doa Yasinan dan Santunan bulan ini akan diselenggarakan hari Minggu besok di Mushola Al-Hidayah jam 4 sore.", timestamp: "2026-06-25 15:30" },
+            { id: "c2", senderName: "Ibu Amanda", senderRole: "Donatur", senderHp: "6281299887766", message: "Aamiin. Insya Allah saya akan hadir langsung membawakan konsumsi nasi box tambahan ya mas.", timestamp: "2026-06-25 16:15" },
+            { id: "c3", senderName: "Kumpulan Tukang Ojek Pangkalan", senderRole: "Donatur", senderHp: "628111222333", message: "Titipan uang santunan amplop dari kami kawan-kawan ojek sudah diserahkan ke kordinator tadi siang ya mas. Titip doa arwah keluarga kami.", timestamp: "2026-06-25 18:00" }
+        ];
+
+        let systemConfig = JSON.parse(localStorage.getItem('sy_v4_config')) || {
+            amplopNilai: 50000,
+            konsumsiNilai: 30000
+        };
+
+        // UI State Variables
+        let currentRole = 'donatur'; // 'donatur' | 'member' | 'admin'
+        let currentAdminTab = 'dashboard';
+        let currentDonasiSubTab = 'riwayat';
+        let currentDoaTab = 'yasin';
+        let currentDoaFontSize = 18;
+        let selectedFileBase64 = null;
+
+        // Member Login State
+        let loggedInMember = null; // Menyimpan data member tetap yang berhasil login
+
+        // =========================================================================
+        // =========================== INITIALIZATION ==============================
+        // =========================================================================
+        window.onload = function() {
+            document.getElementById('cfg-amplop-adm').value = systemConfig.amplopNilai;
+            document.getElementById('cfg-konsumsi-adm').value = systemConfig.konsumsiNilai;
+
+            switchRole('donatur');
+            adjustDonaturHelpText();
+            updateWhatsAppTunaiLink();
+        };
+
+        function saveStateToStorage() {
+            localStorage.setItem('sy_v4_yatim', JSON.stringify(yatimDatabase));
+            localStorage.setItem('sy_v4_donasi', JSON.stringify(donasiDatabase));
+            localStorage.setItem('sy_v4_chats', JSON.stringify(chatDatabase));
+            localStorage.setItem('sy_v4_config', JSON.stringify(systemConfig));
+        }
+
+        // =========================================================================
+        // ==================== ROLE & NAVIGATION MANAGEMENT =======================
+        // =========================================================================
+        function switchRole(role) {
+            currentRole = role;
+            
+            const btnDonatur = document.getElementById('role-btn-donatur');
+            const btnMember = document.getElementById('role-btn-member');
+            const btnAdmin = document.getElementById('role-btn-admin');
+
+            // Hide all portals
+            document.getElementById('portal-donatur').classList.add('hidden');
+            document.getElementById('portal-member').classList.add('hidden');
+            document.getElementById('portal-admin').classList.add('hidden');
+
+            btnDonatur.className = "px-2.5 py-1 rounded font-semibold transition-all text-emerald-200 hover:text-white";
+            btnMember.className = "px-2.5 py-1 rounded font-semibold transition-all text-emerald-200 hover:text-white";
+            btnAdmin.className = "px-2.5 py-1 rounded font-semibold transition-all text-emerald-200 hover:text-white";
+
+            if (role === 'donatur') {
+                btnDonatur.className = "px-2.5 py-1 rounded font-semibold transition-all bg-white text-emerald-800 shadow-sm";
+                document.getElementById('portal-donatur').classList.remove('hidden');
+                buildSubNavbar(false);
+                updatePublicDashboard();
+            } else if (role === 'member') {
+                btnMember.className = "px-2.5 py-1 rounded font-semibold transition-all bg-white text-emerald-800 shadow-sm";
+                document.getElementById('portal-member').classList.remove('hidden');
+                
+                if (loggedInMember) {
+                    showMemberDashboard();
+                } else {
+                    showMemberLogin();
+                }
+            } else {
+                btnAdmin.className = "px-2.5 py-1 rounded font-semibold transition-all bg-white text-emerald-800 shadow-sm";
+                document.getElementById('portal-admin').classList.remove('hidden');
+                buildSubNavbar(true);
+                switchAdminTab(currentAdminTab);
+            }
+            renderMobileFooterNav();
+        }
+
+        function buildSubNavbar(isAdmin) {
+            const container = document.getElementById('sub-navbar');
+            container.innerHTML = '';
+
+            if (currentRole === 'donatur') {
+                container.innerHTML = `
+                    <span class="text-xs text-emerald-100 font-medium py-1 px-2 flex items-center">
+                        <i class="fa-solid fa-earth-asia mr-1.5 text-emerald-300"></i> Selamat datang di Portal Donasi Terbuka Saku Yatim
+                    </span>
+                `;
+            } else if (currentRole === 'member') {
+                if (loggedInMember) {
+                    container.innerHTML = `
+                        <span class="text-xs text-emerald-100 font-medium py-1 px-2 flex items-center">
+                            <i class="fa-solid fa-circle-user mr-1.5 text-teal-300"></i> Anggota Tetap: <b>${loggedInMember.nama}</b> (${loggedInMember.hp})
+                        </span>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <span class="text-xs text-emerald-100 font-medium py-1 px-2 flex items-center">
+                            <i class="fa-solid fa-lock mr-1.5 text-amber-300"></i> Portal Verifikasi Anggota Donatur Tetap
+                        </span>
+                    `;
+                }
+            } else {
+                const tabs = [
+                    { id: 'dashboard', label: 'Dasbor Ringkasan', icon: 'fa-chart-pie' },
+                    { id: 'yatim', label: 'Database Anak Yatim', icon: 'fa-children' },
+                    { id: 'donasi', label: 'Riwayat & Donatur Tetap', icon: 'fa-hand-holding-dollar' },
+                    { id: 'acara', label: 'Memulai Doa Acara', icon: 'fa-book-open-reader' }
+                ];
+
+                tabs.forEach(tab => {
+                    const activeClass = currentAdminTab === tab.id ? 'bg-emerald-900 text-white' : 'text-emerald-100 hover:bg-emerald-700/50';
+                    const btn = document.createElement('button');
+                    btn.className = `px-3 py-1 rounded-lg text-xs font-semibold transition-all flex items-center whitespace-nowrap ${activeClass}`;
+                    btn.onclick = () => switchAdminTab(tab.id);
+                    btn.innerHTML = `<i class="fa-solid ${tab.icon} mr-1.5"></i>${tab.label}`;
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        function switchAdminTab(tabId) {
+            currentAdminTab = tabId;
+            document.querySelectorAll('.adm-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('adm-view-' + tabId).classList.remove('hidden');
+            buildSubNavbar(true);
+
+            if (tabId === 'dashboard') {
+                updateAdminDashboard();
+            } else if (tabId === 'yatim') {
+                renderAdminYatimTable();
+            } else if (tabId === 'donasi') {
+                switchDonasiSubTab(currentDonasiSubTab);
+            } else if (tabId === 'acara') {
+                renderAdminAcaraDoa();
+            }
+            renderMobileFooterNav();
+        }
+
+        function switchDonasiSubTab(subTab) {
+            currentDonasiSubTab = subTab;
+            
+            const btnRiwayat = document.getElementById('subtab-btn-riwayat');
+            const btnTetap = document.getElementById('subtab-btn-tetap');
+            const btnDiskusi = document.getElementById('subtab-btn-diskusi');
+            
+            const viewRiwayat = document.getElementById('adm-subview-riwayat');
+            const viewTetap = document.getElementById('adm-subview-tetap');
+            const viewDiskusi = document.getElementById('adm-subview-diskusi');
+
+            btnRiwayat.className = "pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600";
+            btnTetap.className = "pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600";
+            btnDiskusi.className = "pb-3 text-sm font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-600";
+
+            viewRiwayat.classList.add('hidden');
+            viewTetap.classList.add('hidden');
+            viewDiskusi.classList.add('hidden');
+
+            if (subTab === 'riwayat') {
+                btnRiwayat.className = "pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700";
+                viewRiwayat.classList.remove('hidden');
+                renderAdminDonasiAllTable();
+            } else if (subTab === 'tetap') {
+                btnTetap.className = "pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700";
+                viewTetap.classList.remove('hidden');
+                renderAdminDonaturTetapTable();
+            } else {
+                btnDiskusi.className = "pb-3 text-sm font-bold border-b-2 border-emerald-600 text-emerald-700";
+                viewDiskusi.classList.remove('hidden');
+                renderAdminDiscussionBoard();
+            }
+        }
+
+        function renderMobileFooterNav() {
+            const nav = document.querySelector('nav');
+            nav.innerHTML = '';
+
+            if (currentRole === 'donatur') {
+                nav.innerHTML = `
+                    <button onclick="switchRole('donatur')" class="flex flex-col items-center text-emerald-600">
+                        <i class="fa-solid fa-circle-dollar-to-slot text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Umum</span>
+                    </button>
+                    <button onclick="switchRole('member')" class="flex flex-col items-center text-slate-400">
+                        <i class="fa-solid fa-circle-user text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Donatur Tetap</span>
+                    </button>
+                    <button onclick="switchRole('admin')" class="flex flex-col items-center text-slate-400">
+                        <i class="fa-solid fa-user-gear text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Admin</span>
+                    </button>
+                `;
+            } else if (currentRole === 'member') {
+                nav.innerHTML = `
+                    <button onclick="switchRole('donatur')" class="flex flex-col items-center text-slate-400">
+                        <i class="fa-solid fa-circle-dollar-to-slot text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Umum</span>
+                    </button>
+                    <button onclick="switchRole('member')" class="flex flex-col items-center text-emerald-600">
+                        <i class="fa-solid fa-circle-user text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Donatur Tetap</span>
+                    </button>
+                    <button onclick="switchRole('admin')" class="flex flex-col items-center text-slate-400">
+                        <i class="fa-solid fa-user-gear text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">Admin</span>
+                    </button>
+                `;
+            } else {
+                const tabs = [
+                    { id: 'dashboard', label: 'Dasbor', icon: 'fa-chart-pie' },
+                    { id: 'yatim', label: 'Data Anak', icon: 'fa-children' },
+                    { id: 'donasi', label: 'Donasi', icon: 'fa-hand-holding-dollar' },
+                    { id: 'acara', label: 'Acara Doa', icon: 'fa-book-open-reader' }
+                ];
+
+                tabs.forEach(tab => {
+                    const activeColor = currentAdminTab === tab.id ? 'text-emerald-600' : 'text-slate-400';
+                    const btn = document.createElement('button');
+                    btn.className = `flex flex-col items-center ${activeColor}`;
+                    btn.onclick = () => switchAdminTab(tab.id);
+                    btn.innerHTML = `
+                        <i class="fa-solid ${tab.icon} text-lg"></i>
+                        <span class="text-[10px] font-semibold mt-0.5">${tab.label}</span>
+                    `;
+                    nav.appendChild(btn);
+                });
+            }
+        }
+
+        // =========================================================================
+        // ========================= PORTAL DONATUR LOGIC ==========================
+        // =========================================================================
+        function toggleKategoriDonasi() {
+            const kategori = document.getElementById('don-select-kategori').value;
+            const tetapFields = document.getElementById('don-tetap-fields');
+            if (kategori === 'Tetap') {
+                tetapFields.classList.remove('hidden');
+            } else {
+                tetapFields.classList.add('hidden');
+            }
+            updateWhatsAppTunaiLink();
+        }
+
+        function toggleAnonimInput(chk) {
+            const inputNama = document.getElementById('don-input-nama');
+            if (chk.checked) {
+                inputNama.value = "Hamba Allah";
+                inputNama.disabled = true;
+                inputNama.classList.add('bg-slate-100', 'text-slate-500');
+            } else {
+                inputNama.value = "";
+                inputNama.disabled = false;
+                inputNama.classList.remove('bg-slate-100', 'text-slate-500');
+                inputNama.focus();
+            }
+            updateWhatsAppTunaiLink();
+        }
+
+        function togglePaymentMethod(method) {
+            const tfGuide = document.getElementById('payment-tf-guide');
+            const cashGuide = document.getElementById('payment-cash-guide');
+            
+            const lblTf = document.getElementById('lbl-pay-tf');
+            const lblCash = document.getElementById('lbl-pay-cash');
+
+            if (method === 'Transfer') {
+                tfGuide.classList.remove('hidden');
+                cashGuide.classList.add('hidden');
+                lblTf.className = "border-2 border-emerald-500 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-emerald-50/20 text-xs";
+                lblCash.className = "border border-slate-200 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-slate-50 text-xs";
+            } else {
+                tfGuide.classList.add('hidden');
+                cashGuide.classList.remove('hidden');
+                lblTf.className = "border border-slate-200 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-slate-50 text-xs";
+                lblCash.className = "border-2 border-emerald-500 rounded-xl p-2.5 flex items-start cursor-pointer hover:bg-emerald-50/20 text-xs";
+                updateWhatsAppTunaiLink();
+            }
+        }
+
+        function adjustDonaturHelpText() {
+            updateWhatsAppTunaiLink();
+        }
+
+        function handleFileSelected(input) {
+            const file = input.files[0];
+            const lbl = document.getElementById('lbl-file-name');
+            if (file) {
+                lbl.textContent = "Terpilih: " + file.name;
+                lbl.classList.add('text-emerald-600', 'font-bold');
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    selectedFileBase64 = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateWhatsAppTunaiLink() {
+            const nama = document.getElementById('don-input-nama').value.trim() || "Donatur";
+            const nominal = document.getElementById('don-input-nominal').value || "0";
+            const alokasi = document.getElementById('don-select-alokasi').value;
+            const kategori = document.getElementById('don-select-kategori').value;
+            
+            const formatNominal = parseInt(nominal).toLocaleString('id-ID');
+            const statusKeanggotaan = kategori === 'Tetap' ? 'Donatur Tetap (Rutin)' : 'Donatur Sesekali';
+            
+            const waText = encodeURIComponent(`Halo Admin Saku Yatim, saya ingin menyumbang secara Tunai sebesar Rp ${formatNominal} untuk Kas ${alokasi} sebagai ${statusKeanggotaan} atas nama: ${nama}. Harap dibantu penjadwalan penyerahannya.`);
+            
+            document.getElementById('btn-wa-tunai').href = `https://api.whatsapp.com/send?phone=628123456789&text=${waText}`;
+        }
+
+        function submitDonaturDonasi() {
+            const nama = document.getElementById('don-input-nama').value.trim();
+            const hp = document.getElementById('don-input-hp').value.trim();
+            const kategori = document.getElementById('don-select-kategori').value;
+            const alokasi = document.getElementById('don-select-alokasi').value;
+            const nominal = parseInt(document.getElementById('don-input-nominal').value) || 0;
+            const doa = document.getElementById('don-input-doa').value.trim();
+            
+            const metode = document.querySelector('input[name="don-payment"]:checked').value;
+
+            if (!nama || nominal <= 0) {
+                showToast("Mohon lengkapi Nama Anda dan Nominal Donasi!", false);
+                return;
+            }
+
+            let sifat = "";
+            let tglKomitmen = "";
+            if (kategori === "Tetap") {
+                sifat = document.getElementById('don-input-sifat').value;
+                tglKomitmen = document.getElementById('don-input-tgl-komitmen').value;
+            }
+
+            const status = "Tertunda";
+
+            const newDonasi = {
+                id: "d-pub-" + Date.now(),
+                tanggal: new Date().toISOString().split('T')[0],
+                nama,
+                hp,
+                alokasi,
+                jumlah: nominal,
+                metode,
+                keterangan: metode === 'Transfer' ? 'Kirim via Form Portal' : 'Butuh dijemput/kontak admin',
+                doa,
+                status,
+                bukti: selectedFileBase64 || (metode === 'Transfer' ? 'struk_diunggah.png' : null),
+                kategori,
+                sifat,
+                tglKomitmen
+            };
+
+            donasiDatabase.push(newDonasi);
+            saveStateToStorage();
+            
+            // Reset fields
+            document.getElementById('don-input-nama').value = '';
+            document.getElementById('don-input-hp').value = '';
+            document.getElementById('don-input-nominal').value = '';
+            document.getElementById('don-input-doa').value = '';
+            document.getElementById('don-chk-anonim').checked = false;
+            document.getElementById('don-input-nama').disabled = false;
+            document.getElementById('don-input-nama').classList.remove('bg-slate-100', 'text-slate-500');
+            document.getElementById('lbl-file-name').textContent = "Pilih struk/SS transfer";
+            document.getElementById('lbl-file-name').classList.remove('text-emerald-600', 'font-bold');
+            selectedFileBase64 = null;
+
+            showToast("Komitmen donasi Anda berhasil terkirim! Admin akan memverifikasi secepatnya.");
+            updatePublicDashboard();
+        }
+
+        function updatePublicDashboard() {
+            let totalSantunan = 0;
+            let totalKonsumsi = 0;
+
+            donasiDatabase.forEach(d => {
+                if (d.status === "Dikonfirmasi") {
+                    if (d.alokasi === "Santunan" || d.alokasi === "Kas Santunan") {
+                        totalSantunan += d.jumlah;
+                    } else if (d.alokasi === "Konsumsi" || d.alokasi === "Kas Konsumsi") {
+                        totalKonsumsi += d.jumlah;
+                    }
+                }
+            });
+
+            const jmlYatim = yatimDatabase.length;
+            const targetSantunan = jmlYatim * systemConfig.amplopNilai;
+            const targetKonsumsi = jmlYatim * systemConfig.konsumsiNilai;
+
+            document.getElementById('pub-kas-santunan').textContent = "Rp " + totalSantunan.toLocaleString('id-ID');
+            document.getElementById('pub-target-santunan').textContent = "Kebutuhan Bulan Ini: Rp " + targetSantunan.toLocaleString('id-ID');
+            
+            document.getElementById('pub-kas-konsumsi').textContent = "Rp " + totalKonsumsi.toLocaleString('id-ID');
+            document.getElementById('pub-target-konsumsi').textContent = "Kebutuhan Bulan Ini: Rp " + targetKonsumsi.toLocaleString('id-ID');
+
+            const pctSantunan = targetSantunan > 0 ? Math.min(100, Math.round((totalSantunan / targetSantunan) * 100)) : 0;
+            const pctKonsumsi = targetKonsumsi > 0 ? Math.min(100, Math.round((totalKonsumsi / targetKonsumsi) * 100)) : 0;
+
+            document.getElementById('pub-percent-santunan').textContent = `${pctSantunan}% Terpenuhi`;
+            document.getElementById('pub-bar-santunan').style.width = `${pctSantunan}%`;
+
+            document.getElementById('pub-percent-konsumsi').textContent = `${pctKonsumsi}% Terpenuhi`;
+            document.getElementById('pub-bar-konsumsi').style.width = `${pctKonsumsi}%`;
+
+            const pubTbody = document.getElementById('pub-table-donasi');
+            pubTbody.innerHTML = '';
+
+            const dikonfirmasiDonasi = donasiDatabase.filter(d => d.status === 'Dikonfirmasi');
+
+            if (dikonfirmasiDonasi.length === 0) {
+                document.getElementById('pub-donasi-empty').classList.remove('hidden');
+            } else {
+                document.getElementById('pub-donasi-empty').classList.add('hidden');
+                dikonfirmasiDonasi.sort((a,b) => b.tanggal.localeCompare(a.tanggal));
+
+                dikonfirmasiDonasi.forEach(d => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-all";
+                    
+                    const labelAlokasi = d.alokasi === 'Santunan' || d.alokasi === 'Kas Santunan'
+                        ? `<span class="bg-emerald-50 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-semibold border border-emerald-100">Kas Santunan</span>`
+                        : `<span class="bg-amber-50 text-amber-800 text-xs px-2.5 py-1 rounded-full font-semibold border border-amber-100">Kas Konsumsi</span>`;
+
+                    const labelKategori = d.kategori === 'Tetap'
+                        ? `<span class="text-emerald-700 bg-emerald-50 text-[10px] px-2 py-0.5 rounded-full border border-emerald-100 font-bold"><i class="fa-solid fa-arrows-spin mr-1"></i>Tetap</span>`
+                        : `<span class="text-slate-600 bg-slate-100 text-[10px] px-2 py-0.5 rounded-full border border-slate-200 font-medium"><i class="fa-solid fa-bolt mr-1"></i>Sesekali</span>`;
+
+                    tr.innerHTML = `
+                        <td class="p-4 text-slate-500 whitespace-nowrap">${d.tanggal}</td>
+                        <td class="p-4 font-bold text-slate-800">${d.nama}</td>
+                        <td class="p-4">${labelKategori}</td>
+                        <td class="p-4">${labelAlokasi}</td>
+                        <td class="p-4 font-extrabold text-slate-900">Rp ${d.jumlah.toLocaleString('id-ID')}</td>
+                        <td class="p-4 text-xs text-slate-500 italic max-w-xs truncate" title="${d.doa || '-'}">${d.doa || '<span class="text-slate-300">-</span>'}</td>
+                    `;
+                    pubTbody.appendChild(tr);
+                });
+            }
+        }
+
+        // =========================================================================
+        // ===================== PORTAL 2: DONATUR TETAP MEMBER LOGIC ==================
+        // =========================================================================
+        function showMemberLogin() {
+            document.getElementById('member-login-box').classList.remove('hidden');
+            document.getElementById('member-dashboard').classList.add('hidden');
+            buildSubNavbar(false);
+        }
+
+        function showMemberDashboard() {
+            document.getElementById('member-login-box').classList.add('hidden');
+            document.getElementById('member-dashboard').classList.remove('hidden');
+            
+            document.getElementById('m-welcome-name').textContent = loggedInMember.nama;
+            document.getElementById('m-welcome-sub').textContent = `ID WA Anda: ${loggedInMember.hp}`;
+            
+            document.getElementById('m-komitmen-nominal').textContent = "Rp " + loggedInMember.nominal.toLocaleString('id-ID');
+            document.getElementById('m-komitmen-tgl').textContent = `Tanggal ${loggedInMember.tglKomitmen}`;
+
+            const badgeLunas = document.getElementById('m-status-lunas-badge');
+            if (loggedInMember.lunasBulanIni) {
+                badgeLunas.innerHTML = `<i class="fa-solid fa-check-double mr-1 text-emerald-600"></i>Lunas Bulan Ini`;
+                badgeLunas.className = "font-bold text-emerald-700 flex items-center";
+            } else {
+                badgeLunas.innerHTML = `<i class="fa-solid fa-hourglass-half mr-1 text-amber-600"></i>Belum Bayar`;
+                badgeLunas.className = "font-bold text-amber-700 flex items-center animate-pulse";
+            }
+
+            renderMemberPersonalHistory();
+            renderChatRoom('chat-messages-container');
+            buildSubNavbar(false);
+        }
+
+        function verifyMemberLogin() {
+            const inputWa = document.getElementById('member-login-wa').value.trim();
+            if (!inputWa) {
+                showToast("Silakan masukkan nomor WhatsApp Anda!", false);
+                return;
+            }
+
+            // Cari di donasiDatabase donatur tetap yang tervalidasi dengan WA tertera
+            let foundMember = null;
+            donasiDatabase.forEach(d => {
+                if (d.kategori === 'Tetap' && d.status === 'Dikonfirmasi' && d.hp === inputWa) {
+                    foundMember = {
+                        nama: d.nama,
+                        hp: d.hp,
+                        alokasi: d.alokasi,
+                        nominal: d.jumlah,
+                        sifat: d.sifat || 'Tetap',
+                        tglKomitmen: d.tglKomitmen || '5',
+                        lunasBulanIni: cekLunasBulanIni(d.tanggal)
+                    };
+                }
+            });
+
+            if (foundMember) {
+                loggedInMember = foundMember;
+                showToast(`Selamat datang kembali, ${foundMember.nama}!`);
+                showMemberDashboard();
+                renderMobileFooterNav();
+            } else {
+                showToast("Nomor tidak terdaftar sebagai Donatur Tetap Sah. Silakan lakukan pendaftaran donasi terlebih dahulu.", false);
+            }
+        }
+
+        function logoutMember() {
+            loggedInMember = null;
+            document.getElementById('member-login-wa').value = '';
+            showMemberLogin();
+            renderMobileFooterNav();
+            showToast("Anda telah keluar dari Portal Donatur Tetap.");
+        }
+
+        function renderMemberPersonalHistory() {
+            const container = document.getElementById('member-personal-history');
+            container.innerHTML = '';
+
+            const personalList = donasiDatabase.filter(d => d.hp === loggedInMember.hp);
+
+            if (personalList.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Belum ada riwayat transaksi terdeteksi.</p>`;
+                return;
+            }
+
+            personalList.sort((a,b) => b.tanggal.localeCompare(a.tanggal));
+
+            personalList.forEach(p => {
+                const item = document.createElement('div');
+                item.className = "bg-slate-50 p-3 rounded-xl border border-slate-100 flex items-center justify-between text-xs";
+                
+                const statusBadge = p.status === 'Dikonfirmasi' 
+                    ? `<span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded border border-emerald-100">Sah</span>`
+                    : `<span class="bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded border border-amber-100">Tertunda</span>`;
+
+                item.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-800">Rp ${p.jumlah.toLocaleString('id-ID')}</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Tanggal: ${p.tanggal} (${p.alokasi})</p>
+                    </div>
+                    <div class="text-right">
+                        ${statusBadge}
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // =========================================================================
+        // ========================= LIVE CHAT SYSTEM LOGIC ========================
+        // =========================================================================
+        function renderChatRoom(elementId) {
+            const container = document.getElementById(elementId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            chatDatabase.forEach(c => {
+                const messageEl = document.createElement('div');
+                messageEl.className = "flex flex-col space-y-1 max-w-[85%]";
+
+                // Cek apakah pengirim adalah user yang sedang login atau orang lain
+                const isMe = loggedInMember && loggedInMember.hp === c.senderHp && c.senderRole !== 'Admin';
+                const isAdmin = c.senderRole === 'Admin';
+
+                let bgClass = "bg-white text-slate-800 rounded-2xl rounded-tl-none border border-slate-100 shadow-2xs self-start";
+                let alignClass = "flex justify-start";
+
+                if (isMe) {
+                    bgClass = "bg-emerald-600 text-white rounded-2xl rounded-tr-none shadow-2xs self-end";
+                    alignClass = "flex justify-end";
+                } else if (isAdmin) {
+                    bgClass = "bg-emerald-50 text-slate-800 border-2 border-emerald-600 rounded-2xl rounded-tl-none shadow-2xs self-start";
+                }
+
+                messageEl.className = `${bgClass} p-3.5 text-xs`;
+
+                const senderBadge = isAdmin 
+                    ? `<span class="bg-emerald-700 text-white text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider ml-1.5">Pengurus</span>` 
+                    : `<span class="text-slate-400 text-[10px] font-semibold ml-1.5">(Donatur Tetap)</span>`;
+
+                messageEl.innerHTML = `
+                    <div class="flex items-center justify-between mb-1 text-[10px] ${isMe ? 'text-emerald-200' : 'text-slate-400'} font-bold">
+                        <span>${c.senderName} ${isMe ? '' : senderBadge}</span>
+                        <span class="ml-4 font-normal text-[9px]">${c.timestamp}</span>
+                    </div>
+                    <p class="leading-relaxed font-medium ${isMe ? 'text-emerald-50' : 'text-slate-700'}">${c.message}</p>
+                `;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = `w-full ${alignClass}`;
+                wrapper.appendChild(messageEl);
+                container.appendChild(wrapper);
+            });
+
+            // Auto Scroll ke bawah chat
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input-text');
+            const message = input.value.trim();
+
+            if (!message) return;
+            if (!loggedInMember) {
+                showToast("Anda harus login sebagai Donatur Tetap!", false);
+                return;
+            }
+
+            // Dapatkan waktu saat ini
+            const date = new Date();
+            const dateStr = date.toISOString().split('T')[0] + " " + date.toTimeString().split(' ')[0].substring(0, 5);
+
+            const newChat = {
+                id: "c-" + Date.now(),
+                senderName: loggedInMember.nama,
+                senderRole: "Donatur",
+                senderHp: loggedInMember.hp,
+                message,
+                timestamp: dateStr
+            };
+
+            chatDatabase.push(newChat);
+            saveStateToStorage();
+            input.value = '';
+
+            renderChatRoom('chat-messages-container');
+            showToast("Pesan dikirim ke forum diskusi!");
+        }
+
+        // =========================================================================
+        // ==================== PORTAL ADMIN INTERACTIVE CHAT ======================
+        // =========================================================================
+        function renderAdminDiscussionBoard() {
+            renderChatRoom('adm-chat-messages-container');
+        }
+
+        function sendAdminChatMessage() {
+            const input = document.getElementById('adm-chat-input-text');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            const date = new Date();
+            const dateStr = date.toISOString().split('T')[0] + " " + date.toTimeString().split(' ')[0].substring(0, 5);
+
+            const newChat = {
+                id: "c-adm-" + Date.now(),
+                senderName: "Kordinator Saku Yatim",
+                senderRole: "Admin",
+                senderHp: "",
+                message,
+                timestamp: dateStr
+            };
+
+            chatDatabase.push(newChat);
+            saveStateToStorage();
+            input.value = '';
+
+            renderAdminDiscussionBoard();
+            showToast("Pesan resmi pengelola disebarkan!");
+        }
+
+        // =========================================================================
+        // ======================= PORTAL ADMIN LOGIC =============================
+        // =========================================================================
+        function updateAdminConfig() {
+            systemConfig.amplopNilai = parseInt(document.getElementById('cfg-amplop-adm').value) || 0;
+            systemConfig.konsumsiNilai = parseInt(document.getElementById('cfg-konsumsi-adm').value) || 0;
+
+            saveStateToStorage();
+            updateAdminDashboard();
+            showToast("Pengaturan nilai kas santunan berhasil disimpan!");
+        }
+
+        function updateAdminDashboard() {
+            const totalAnak = yatimDatabase.length;
+            document.getElementById('adm-stat-yatim').textContent = totalAnak;
+
+            let kasSantunan = 0;
+            let kasKonsumsi = 0;
+            let pendingCount = 0;
+
+            donasiDatabase.forEach(d => {
+                if (d.status === 'Tertunda') {
+                    pendingCount++;
+                } else if (d.status === 'Dikonfirmasi') {
+                    if (d.alokasi === 'Santunan' || d.alokasi === 'Kas Santunan') {
+                        kasSantunan += d.jumlah;
+                    } else if (d.alokasi === 'Konsumsi' || d.alokasi === 'Kas Konsumsi') {
+                        kasKonsumsi += d.jumlah;
+                    }
+                }
+            });
+
+            const targetSantunan = totalAnak * systemConfig.amplopNilai;
+            const targetKonsumsi = totalAnak * systemConfig.konsumsiNilai;
+
+            document.getElementById('adm-stat-santunan').textContent = "Rp " + kasSantunan.toLocaleString('id-ID');
+            document.getElementById('adm-stat-santunan-target').textContent = "Target: Rp " + targetSantunan.toLocaleString('id-ID');
+
+            document.getElementById('adm-stat-konsumsi').textContent = "Rp " + kasKonsumsi.toLocaleString('id-ID');
+            document.getElementById('adm-stat-konsumsi-target').textContent = "Target: Rp " + targetKonsumsi.toLocaleString('id-ID');
+
+            document.getElementById('adm-stat-pending').textContent = pendingCount;
+            document.getElementById('badge-pending-count').textContent = pendingCount;
+
+            if (pendingCount > 0) {
+                document.getElementById('card-pending-verify').classList.remove('hidden');
+                renderPendingDonasiTable();
+            } else {
+                document.getElementById('card-pending-verify').classList.add('hidden');
+            }
+        }
+
+        function renderPendingDonasiTable() {
+            const tbody = document.getElementById('adm-table-pending');
+            tbody.innerHTML = '';
+
+            const pendingList = donasiDatabase.filter(d => d.status === 'Tertunda');
+            pendingList.forEach(d => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-all";
+
+                const labelAlokasi = d.alokasi === 'Santunan' || d.alokasi === 'Kas Santunan'
+                    ? `<span class="bg-emerald-50 text-emerald-800 text-xs px-2.5 py-0.5 rounded font-semibold border border-emerald-100">Kas Santunan</span>`
+                    : `<span class="bg-amber-50 text-amber-800 text-xs px-2.5 py-0.5 rounded font-semibold border border-amber-100">Kas Konsumsi</span>`;
+
+                const labelMetode = d.metode === 'Transfer'
+                    ? `<span class="bg-blue-50 text-blue-800 text-xs px-2 py-0.5 rounded font-semibold"><i class="fa-solid fa-building-columns mr-1"></i>Bank</span>`
+                    : `<span class="bg-slate-100 text-slate-800 text-xs px-2 py-0.5 rounded font-semibold"><i class="fa-solid fa-people-carry-box mr-1"></i>Tunai</span>`;
+
+                const labelKategori = d.kategori === 'Tetap'
+                    ? `<span class="text-emerald-700 bg-emerald-50 text-[10px] px-2 py-0.5 rounded border border-emerald-100 font-bold"><i class="fa-solid fa-arrows-spin mr-1"></i>Tetap</span>`
+                    : `<span class="text-slate-600 bg-slate-100 text-[10px] px-2 py-0.5 rounded border border-slate-200 font-medium"><i class="fa-solid fa-bolt mr-1"></i>Sesekali</span>`;
+
+                let buktiHtml = '';
+                if (d.bukti) {
+                    if (d.bukti.startsWith('data:image')) {
+                        buktiHtml = `<button onclick="viewStruk('${d.bukti}')" class="text-xs text-blue-600 hover:underline font-bold flex items-center"><i class="fa-solid fa-image mr-1"></i> Lihat Gambar</button>`;
+                    } else {
+                        buktiHtml = `<span class="text-xs text-slate-500 italic"><i class="fa-solid fa-file-shield mr-1"></i> Struk Dilampirkan</span>`;
+                    }
+                } else {
+                    buktiHtml = `<span class="text-xs text-slate-300 italic">Tanpa Berkas</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-bold text-slate-800 flex items-center gap-2">
+                            <span>${d.nama}</span>
+                            ${labelKategori}
+                        </div>
+                        <div class="text-xs text-slate-400">WA: ${d.hp || '-'}</div>
+                    </td>
+                    <td class="p-4">
+                        <div>${labelAlokasi}</div>
+                        <div class="font-extrabold text-slate-900 mt-1">Rp ${d.jumlah.toLocaleString('id-ID')}</div>
+                    </td>
+                    <td class="p-4">${labelMetode}</td>
+                    <td class="p-4">
+                        <div>${buktiHtml}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5 max-w-xs truncate" title="${d.doa}">${d.doa ? 'Doa: ' + d.doa : ''}</div>
+                    </td>
+                    <td class="p-4 text-right">
+                        <div class="flex items-center justify-end space-x-2">
+                            <button onclick="approveDonasi('${d.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1 px-3 rounded-lg text-xs transition flex items-center"><i class="fa-solid fa-check mr-1"></i> Terima</button>
+                            <button onclick="rejectDonasi('${d.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold py-1 px-3 rounded-lg text-xs transition flex items-center"><i class="fa-solid fa-xmark mr-1"></i> Tolak</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function approveDonasi(id) {
+            const index = donasiDatabase.findIndex(d => d.id === id);
+            if (index !== -1) {
+                donasiDatabase[index].status = "Dikonfirmasi";
+                saveStateToStorage();
+                updateAdminDashboard();
+                showToast("Pendaftaran donasi telah disahkan!");
+            }
+        }
+
+        function rejectDonasi(id) {
+            if (confirm("Apakah Anda yakin menolak pendaftaran donasi ini?")) {
+                donasiDatabase = donasiDatabase.filter(d => d.id !== id);
+                saveStateToStorage();
+                updateAdminDashboard();
+                showToast("Komitmen donasi telah ditolak & dihapus.", false);
+            }
+        }
+
+        // =========================================================================
+        // ========================= DATABASE ANAK YATIM (ADMIN) ====================
+        // =========================================================================
+        function renderAdminYatimTable() {
+            const tbody = document.getElementById('adm-table-yatim');
+            tbody.innerHTML = '';
+
+            const searchVal = document.getElementById('search-yatim-adm').value.toLowerCase();
+            
+            const filtered = yatimDatabase.filter(y => {
+                return y.nama.toLowerCase().includes(searchVal) || y.alamat.toLowerCase().includes(searchVal);
+            });
+
+            filtered.sort((a,b) => a.nama.localeCompare(b.nama));
+
+            filtered.forEach(y => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+
+                const msg = encodeURIComponent(`Assalamualaikum Ibu ${y.wali}, kami dari pengurus kelompok Saku Yatim mengundang ananda ${y.nama} untuk menghadiri acara doa bersama membaca surat Yasin & Tahlil bulanan yang insya Allah dilaksanakan pada akhir pekan ini. Di akhir acara akan diserahkan santunan amplop bulanan serta paket konsumsi. Mohon kehadirannya.`);
+                const waLink = `https://api.whatsapp.com/send?phone=${y.hp}&text=${msg}`;
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-bold text-slate-800">${y.nama}</div>
+                        <div class="text-xs text-slate-400 max-w-[200px] truncate" title="${y.alamat}">${y.alamat}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-semibold text-slate-700">${y.usia} Tahun</div>
+                        <div class="text-xs text-slate-400">${y.sekolah || '-'}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-semibold text-slate-700">${y.wali}</div>
+                        <div class="flex items-center space-x-1.5 mt-1">
+                            <span class="text-xs text-slate-500">${y.hp}</span>
+                            <a href="${waLink}" target="_blank" class="text-xs bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-2 py-0.5 rounded-full font-bold flex items-center transition">
+                                <i class="fa-brands fa-whatsapp mr-1 text-emerald-600"></i> Undang WA
+                            </a>
+                        </div>
+                    </td>
+                    <td class="p-4 text-center">
+                        <label class="inline-flex items-center cursor-pointer">
+                            <input type="checkbox" ${y.hadir ? 'checked' : ''} onchange="toggleYatimHadirAdm('${y.id}', this)" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+                            <span class="ml-2 text-xs font-semibold ${y.hadir ? 'text-emerald-600' : 'text-slate-400'}">${y.hadir ? 'Hadir' : 'Absen'}</span>
+                        </label>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex justify-center items-center space-x-2">
+                            <button onclick="toggleYatimHakAdm('${y.id}', 'amplop')" class="p-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition ${y.amplopSelesai ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' : 'bg-slate-100 text-slate-400 hover:bg-slate-200'}">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Amplop</span>
+                            </button>
+                            <button onclick="toggleYatimHakAdm('${y.id}', 'konsumsi')" class="p-2 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition ${y.konsumsiSelesai ? 'bg-amber-50 text-amber-600 border border-amber-200' : 'bg-slate-100 text-slate-400 hover:bg-slate-200'}">
+                                <i class="fa-solid fa-box-open"></i>
+                                <span>Konsumsi</span>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="p-4 text-right">
+                        <div class="flex items-center justify-end space-x-2">
+                            <button onclick="editYatim('${y.id}')" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteYatim('${y.id}')" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // =========================================================================
+        // ======================= LOG DONASI LENGKAP (ADMIN) ======================
+        // =========================================================================
+        function renderAdminDonasiAllTable() {
+            const tbody = document.getElementById('adm-table-donasi-all');
+            tbody.innerHTML = '';
+
+            const list = [...donasiDatabase].sort((a,b) => b.tanggal.localeCompare(a.tanggal));
+
+            list.forEach(d => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+
+                const labelAlokasi = d.alokasi === 'Santunan' || d.alokasi === 'Kas Santunan'
+                    ? `<span class="bg-emerald-50 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-semibold border border-emerald-100">Kas Santunan</span>`
+                    : `<span class="bg-amber-50 text-amber-800 text-xs px-2.5 py-1 rounded-full font-semibold border border-amber-100">Kas Konsumsi</span>`;
+
+                const labelStatus = d.status === 'Dikonfirmasi'
+                    ? `<span class="bg-emerald-50 text-emerald-700 text-[10px] px-2 py-0.5 rounded font-bold border border-emerald-100">Sah</span>`
+                    : `<span class="bg-rose-50 text-rose-700 text-[10px] px-2 py-0.5 rounded font-bold border border-rose-100">Tertunda</span>`;
+
+                const labelKategori = d.kategori === 'Tetap'
+                    ? `<span class="text-emerald-700 bg-emerald-50 text-[10px] px-2 py-0.5 rounded-full border border-emerald-100 font-bold"><i class="fa-solid fa-arrows-spin mr-1"></i>Tetap</span>`
+                    : `<span class="text-slate-600 bg-slate-100 text-[10px] px-2 py-0.5 rounded-full border border-slate-200 font-medium"><i class="fa-solid fa-bolt mr-1"></i>Sesekali</span>`;
+
+                tr.innerHTML = `
+                    <td class="p-4 text-slate-500 whitespace-nowrap">${d.tanggal}</td>
+                    <td class="p-4 font-bold text-slate-800">${d.nama} ${d.hp ? `<span class="text-xs text-slate-400 font-normal block">WA: ${d.hp}</span>` : ''}</td>
+                    <td class="p-4">${labelKategori}</td>
+                    <td class="p-4">${labelAlokasi}</td>
+                    <td class="p-4 font-bold text-slate-800">Rp ${d.jumlah.toLocaleString('id-ID')}</td>
+                    <td class="p-4">
+                        <div class="flex flex-col space-y-1">
+                            <span>${labelStatus}</span>
+                            <span class="text-xs text-slate-400 font-medium">${d.metode}</span>
+                        </div>
+                    </td>
+                    <td class="p-4 text-right">
+                        <div class="flex items-center justify-end space-x-2">
+                            <button onclick="editDonasi('${d.id}')" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteDonasi('${d.id}')" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded transition"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // =========================================================================
+        // ============= MANAJEMEN DONATUR TETAP (ADMIN) ==========================
+        // =========================================================================
+        function renderAdminDonaturTetapTable() {
+            const tbody = document.getElementById('adm-table-donatur-tetap');
+            tbody.innerHTML = '';
+
+            let mapDonaturTetap = {};
+
+            donasiDatabase.forEach(d => {
+                if (d.kategori === 'Tetap' && d.status === 'Dikonfirmasi') {
+                    const key = d.nama.toLowerCase().trim() + (d.hp || '');
+                    
+                    if (!mapDonaturTetap[key] || new Date(d.tanggal) > new Date(mapDonaturTetap[key].tanggalTerakhir)) {
+                        mapDonaturTetap[key] = {
+                            nama: d.nama,
+                            hp: d.hp || '',
+                            alokasi: d.alokasi,
+                            nominal: d.jumlah,
+                            sifat: d.sifat || 'Tetap',
+                            tglKomitmen: d.tglKomitmen || '5',
+                            tanggalTerakhir: d.tanggal,
+                            lunasBulanIni: cekLunasBulanIni(d.tanggal)
+                        };
+                    }
+                }
+            });
+
+            const donaturList = Object.values(mapDonaturTetap);
+            document.getElementById('adm-stat-don-tetap-count').textContent = donaturList.length;
+
+            if (donaturList.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-slate-400">
+                            <i class="fa-solid fa-arrows-spin text-4xl mb-2"></i>
+                            <p class="font-medium">Belum ada Donatur Tetap.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            donaturList.forEach(dt => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+
+                const labelSifat = dt.sifat === 'Tetap'
+                    ? `<span class="bg-blue-50 text-blue-800 text-[11px] px-2.5 py-0.5 rounded font-semibold border border-blue-100">Nominal Tetap</span>`
+                    : `<span class="bg-slate-100 text-slate-700 text-[11px] px-2.5 py-0.5 rounded font-semibold border border-slate-200">Nominal Fleksibel</span>`;
+
+                const badgeStatus = dt.lunasBulanIni
+                    ? `<span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-bold border border-emerald-100 flex items-center justify-center w-28"><i class="fa-solid fa-circle-check mr-1"></i>Lunas</span>`
+                    : `<span class="bg-amber-50 text-amber-700 text-xs px-2.5 py-1 rounded-full font-bold border border-amber-100 flex items-center justify-center w-28 animate-pulse"><i class="fa-solid fa-hourglass-half mr-1"></i>Belum Bayar</span>`;
+
+                const labelAlokasi = dt.alokasi === 'Santunan' || dt.alokasi === 'Kas Santunan'
+                    ? `<span class="text-emerald-700 text-xs font-semibold">Kas Santunan</span>`
+                    : `<span class="text-amber-700 text-xs font-semibold">Kas Konsumsi</span>`;
+
+                const formatNominal = dt.nominal.toLocaleString('id-ID');
+                const waMessage = encodeURIComponent(`Assalamualaikum Bapak/Ibu ${dt.nama}. Kami dari Saku Yatim sekadar mengingatkan jadwal komitmen donasi rutin bulanan Anda sebesar Rp ${formatNominal} untuk kas ${dt.alokasi}.\n\nDonasi dapat ditransfer melalui BSI/BCA atau diserahkan tunai. Syukron katsiran.`);
+                const linkWaReminder = `https://api.whatsapp.com/send?phone=${dt.hp}&text=${waMessage}`;
+
+                let actionsHtml = '';
+                if (!dt.lunasBulanIni) {
+                    actionsHtml = `
+                        <div class="flex items-center justify-end space-x-2">
+                            <button onclick="quickPayRecurring('${dt.nama}', '${dt.hp}', '${dt.alokasi}', ${dt.nominal}, '${dt.sifat}', '${dt.tglKomitmen}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1 px-2.5 rounded-lg text-xs transition flex items-center shadow-xs">
+                                <i class="fa-solid fa-coins mr-1"></i> Catat Bayar
+                            </button>
+                            ${dt.hp ? `
+                            <a href="${linkWaReminder}" target="_blank" class="bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold py-1 px-2.5 rounded-lg text-xs transition flex items-center border border-blue-200">
+                                <i class="fa-brands fa-whatsapp mr-1 text-base"></i> WA Pengingat
+                            </a>` : ''}
+                        </div>
+                    `;
+                } else {
+                    actionsHtml = `<span class="text-emerald-600 text-xs font-bold flex items-center justify-center"><i class="fa-solid fa-face-smile text-base mr-1"></i> Sudah Lunas</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="p-4">
+                        <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrows-spin text-emerald-600"></i>
+                            <span>${dt.nama}</span>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Terakhir: ${dt.tanggalTerakhir}</div>
+                    </td>
+                    <td class="p-4 font-medium text-slate-600">${dt.hp || '-'}</td>
+                    <td class="p-4">
+                        <div class="font-bold text-slate-900">Rp ${formatNominal}</div>
+                        <div class="mt-1">${labelSifat}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-semibold text-slate-700">Tanggal ${dt.tglKomitmen}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Alokasi: ${labelAlokasi}</div>
+                    </td>
+                    <td class="p-4">${badgeStatus}</td>
+                    <td class="p-4 text-right">${actionsHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function quickPayRecurring(nama, hp, alokasi, nominal, sifat, tglKomitmen) {
+            const today = new Date().toISOString().split('T')[0];
+            const newDonasi = {
+                id: "d-quick-" + Date.now(),
+                tanggal: today,
+                nama,
+                hp,
+                alokasi,
+                jumlah: nominal,
+                metode: "Transfer",
+                keterangan: "Sumbangan Donatur Tetap (Quick Pay)",
+                doa: "",
+                status: "Dikonfirmasi",
+                bukti: null,
+                kategori: "Tetap",
+                sifat,
+                tglKomitmen
+            };
+
+            donasiDatabase.push(newDonasi);
+            saveStateToStorage();
+            
+            showToast(`Mencatatkan pembayaran bulanan atas nama ${nama}!`);
+            renderAdminDonaturTetapTable();
+            updateAdminDashboard();
+            updatePublicDashboard();
+        }
+
+        function cekLunasBulanIni(tanggalTransfer) {
+            if (!tanggalTransfer) return false;
+            const dateObj = new Date(tanggalTransfer);
+            const currentYear = 2026;
+            const currentMonth = 5; // Juni
+            
+            return dateObj.getFullYear() === currentYear && dateObj.getMonth() === currentMonth;
+        }
+
+        // =========================================================================
+        // ==================== GENERATE VIEW ACARA DOA (PENGURUS) ==================
+        // =========================================================================
+        function renderAdminAcaraDoa() {
+            const container = document.getElementById('adm-acara-container');
+            
+            let listArwah = [];
+            donasiDatabase.forEach(d => {
+                if (d.status === 'Dikonfirmasi' && d.doa && d.doa.trim() !== '') {
+                    const splitArr = d.doa.split(',');
+                    splitArr.forEach(item => {
+                        if (item.trim() !== '') {
+                            listArwah.push({
+                                nama: item.trim(),
+                                donatur: d.nama
+                            });
+                        }
+                    });
+                }
+            });
+
+            let arwahListHtml = '';
+            if (listArwah.length === 0) {
+                arwahListHtml = `
+                    <div class="text-center p-6 text-slate-400">
+                        <i class="fa-solid fa-clipboard-question text-3xl mb-1.5 block"></i>
+                        <p class="text-xs font-semibold">Tidak ada titipan doa arwah bulan ini.</p>
+                    </div>
+                `;
+            } else {
+                listArwah.forEach((a, i) => {
+                    arwahListHtml += `
+                        <div class="bg-white p-3 rounded-lg border border-slate-200/80 shadow-sm flex items-start justify-between">
+                            <div>
+                                <p class="font-semibold text-slate-800 text-sm">${a.nama}</p>
+                                <p class="text-[10px] text-slate-400">Donatur: ${a.donatur}</p>
+                            </div>
+                            <span class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full font-serif">#${i + 1}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-3">
+                        <div>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-full uppercase">Kumpulan Yasin & Doa</span>
+                            <h2 class="text-2xl font-bold text-slate-800 mt-2">Mulai Acara Doa & Tahlil</h2>
+                            <p class="text-slate-500 text-sm">Gunakan HP Anda untuk memimpin Yasin & Tahlil serta mendoakan seluruh ahli kubur dari para donatur.</p>
+                        </div>
+                        <button onclick="printDoaList()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2 px-4 rounded-xl text-xs flex items-center space-x-1.5 transition self-start md:self-auto shadow-sm">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Cetak Halaman Ahli Kubur</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Sisi Kiri: Daftar Nama Ahli Kubur -->
+                        <div class="lg:col-span-1 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col h-[500px]">
+                            <div class="mb-3">
+                                <h4 class="font-bold text-slate-800 flex items-center"><i class="fa-solid fa-scroll text-amber-600 mr-1.5"></i> Daftar Arwah Dititipkan</h4>
+                                <p class="text-[11px] text-slate-400">Nama keluarga donatur tervalidasi:</p>
+                            </div>
+                            <div class="flex-grow overflow-y-auto space-y-2 pr-1">
+                                ${arwahListHtml}
+                            </div>
+                        </div>
+
+                        <!-- Sisi Kanan: Kitab Digital -->
+                        <div class="lg:col-span-2 bg-slate-900 text-slate-100 p-5 rounded-xl border border-slate-800 flex flex-col h-[500px] shadow-inner">
+                            <div class="flex border-b border-slate-800 pb-3 mb-4 space-x-1 overflow-x-auto text-xs">
+                                <button onclick="switchDoaPage('yasin')" id="btn-doa-yasin" class="doa-tab-btn px-4 py-1.5 rounded-lg font-medium text-emerald-400 bg-emerald-950/50 border border-emerald-800/50">Surat Yasin (Pilihan)</button>
+                                <button onclick="switchDoaPage('tahlil')" id="btn-doa-tahlil" class="doa-tab-btn px-4 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200">Tahlil Singkat</button>
+                                <button onclick="switchDoaPage('doa')" id="btn-doa-doa" class="doa-tab-btn px-4 py-1.5 rounded-lg font-medium text-slate-400 hover:text-slate-200">Doa Arwah</button>
+                            </div>
+
+                            <div class="flex-grow overflow-y-auto pr-2 space-y-6 text-center leading-relaxed" id="doa-content-container">
+                                <!-- JS Injected Doa -->
+                            </div>
+
+                            <div class="border-t border-slate-800 pt-3 mt-3 flex justify-between items-center text-[10px] text-slate-400">
+                                <span><i class="fa-solid fa-circle-info mr-1 text-emerald-500"></i> Scroll ke bawah untuk membaca seluruh ayat</span>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="changeFontSize(-2)" class="p-1 px-2.5 bg-slate-800 rounded hover:bg-slate-700 text-slate-200 font-bold">-A</button>
+                                    <button onclick="changeFontSize(2)" class="p-1 px-2.5 bg-slate-800 rounded hover:bg-slate-700 text-slate-200 font-bold">+A</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            renderDoaContent();
+        }
+    </script>
+</body>
+</html>
