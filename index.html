@@ -122,7 +122,7 @@
                         </span>
                         <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">Sedikit dari Kita, Berarti Besar Bagi Mereka</h2>
                         <p class="text-emerald-100 text-xs md:text-sm leading-relaxed max-w-2xl">
-                            Mari istiqamah menghadirkan senyuman bagi adik-adik yatim binaan Menara Samawa. Doa Bersama membaca surat Yasin & Tahlil rutin diadakan setiap 
+                            Mari istiqamah menghadirkan senyuman bagi adik-adip yatim binaan Menara Samawa. Doa Bersama membaca surat Yasin & Tahlil rutin diadakan setiap 
                             <strong class="text-amber-300">Minggu Pertama setiap bulannya, ba'da Asar (Pukul 15.45 WIB)</strong> di Balai Warga.
                         </p>
                         <div class="pt-2 flex flex-wrap gap-3">
@@ -513,7 +513,9 @@
         <!-- ==================== PORTAL 2: PORTAL SEMUA DONATUR ===================== -->
         <!-- ========================================================================= -->
         <div id="portal-member" class="hidden space-y-6">
-            <div id="member-dashboard" class="space-y-6">
+            
+            <!-- MENU 1: DASHBOARD RINGKASAN & STATISTIK KAS -->
+            <div id="m-sec-dashboard" class="space-y-6">
                 <!-- Member Welcome Banner -->
                 <div class="bg-gradient-to-r from-teal-800 to-emerald-800 text-white p-5 md:p-6 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
@@ -527,6 +529,7 @@
                     </div>
                 </div>
 
+                <!-- Kas Stats Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                     <!-- Kas 1: Santunan Amplop -->
                     <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-150 shadow-sm relative overflow-hidden">
@@ -586,8 +589,10 @@
                         </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- KITAB DIGITAL DOA BERSAMA -->
+            <!-- MENU 2: KITAB DIGITAL DOA BERSAMA -->
+            <div id="m-sec-doa" class="hidden space-y-4">
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
                     <div class="text-left">
                         <span class="bg-emerald-100 text-emerald-800 text-[10px] md:text-xs font-bold px-2.5 py-1 rounded-full uppercase">Kitab Doa Bersama digital</span>
@@ -617,25 +622,10 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Bukti Dokumentasi Penyerahan Hak -->
-                <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-100 shadow-sm space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-1">
-                        <h4 class="font-bold text-slate-800 text-xs md:text-sm flex items-center">
-                            <i class="fa-solid fa-camera-retro text-emerald-600 mr-2"></i> Laporan Dokumentasi Penyaluran (Khusus yang tidak hadir di Balai Warga)
-                        </h4>
-                        <span class="text-[9px] md:text-[10px] text-slate-400 font-medium">Disalurkan langsung oleh pengurus ke rumah masing-masing</span>
-                    </div>
-                    
-                    <div id="member-photo-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
-                        <!-- Diisi oleh JS -->
-                    </div>
-                    <div id="gallery-empty-msg" class="hidden text-center py-6 text-slate-400">
-                        <i class="fa-solid fa-images text-2xl mb-1.5 block"></i>
-                        <p class="text-xs">Belum ada dokumentasi penyaluran khusus yang diunggah bulan ini.</p>
-                    </div>
-                </div>
-
+            <!-- MENU 3: FORUM DISKUSI & RIWAYAT PRIBADI -->
+            <div id="m-sec-forum" class="hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-1 space-y-6">
                         <!-- Kartu Komitmen Saat Ini -->
@@ -700,9 +690,30 @@
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- LAPORAN TRANSPARANSI (Khusus Portal Donatur) -->
-                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden w-full mt-6">
+            <!-- MENU 4: FOTO PENYALURAN & LAPORAN TRANSPARANSI PENUH -->
+            <div id="m-sec-laporan" class="hidden space-y-6">
+                <!-- Bukti Dokumentasi Penyerahan Hak -->
+                <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-1">
+                        <h4 class="font-bold text-slate-800 text-xs md:text-sm flex items-center">
+                            <i class="fa-solid fa-camera-retro text-emerald-600 mr-2"></i> Laporan Dokumentasi Penyaluran (Khusus yang tidak hadir di Balai Warga)
+                        </h4>
+                        <span class="text-[9px] md:text-[10px] text-slate-400 font-medium">Disalurkan langsung oleh pengurus ke rumah masing-masing</span>
+                    </div>
+                    
+                    <div id="member-photo-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                    <div id="gallery-empty-msg" class="hidden text-center py-6 text-slate-400">
+                        <i class="fa-solid fa-images text-2xl mb-1.5 block"></i>
+                        <p class="text-xs">Belum ada dokumentasi penyaluran khusus yang diunggah bulan ini.</p>
+                    </div>
+                </div>
+
+                <!-- LAPORAN TRANSPARANSI -->
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden w-full">
                     <div class="p-4 md:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left">
                         <div>
                             <h3 class="font-bold text-slate-800 text-base md:text-lg flex items-center">
@@ -732,8 +743,8 @@
                         <p class="font-medium text-slate-600 text-sm">Belum ada donasi terkonfirmasi bulan ini.</p>
                     </div>
                 </div>
-
             </div>
+
         </div>
 
         <!-- ========================================================================= -->
@@ -882,7 +893,7 @@
                             <h3 class="text-lg md:text-xl font-bold text-slate-800">Manajemen Data Anak Yatim</h3>
                             <p class="text-slate-500 text-xs md:text-sm">Input data, pantau absensi fisik, serta kelola serah terima hak di sini.</p>
                         </div>
-                        <button onclick="toggleModal('modal-add-yatim', true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center space-x-2 shadow-sm self-start sm:self-auto">
+                        <button onclick="toggleModal('modal-add-yatim', false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs flex items-center space-x-2 shadow-sm self-start sm:self-auto">
                             <i class="fa-solid fa-user-plus"></i>
                             <span>Tambah Anak Baru</span>
                         </button>
@@ -1340,6 +1351,7 @@
         // Router & UI State
         let currentRole = 'donatur'; 
         let activePublicPage = 'home'; 
+        let activeMemberTab = 'dashboard';
         let currentAdminTab = 'dashboard';
         let currentDonasiSubTab = 'riwayat';
         let currentDoaTab = 'yasin';
@@ -1436,7 +1448,7 @@
             } else if (role === 'member') {
                 document.getElementById('portal-member').classList.remove('hidden');
                 document.getElementById('sub-navbar-container').classList.remove('hidden');
-                renderSubNavbar();
+                switchMemberTab('dashboard');
                 renderMemberDashboard();
             } else if (role === 'admin') {
                 document.getElementById('portal-admin').classList.remove('hidden');
@@ -1445,6 +1457,31 @@
                 switchAdminTab(currentAdminTab);
             }
             renderHeaderActionArea();
+        }
+
+        function switchMemberTab(tab) {
+            activeMemberTab = tab;
+            renderSubNavbar();
+
+            // Sembunyikan seluruh section internal member
+            document.getElementById('m-sec-dashboard').classList.add('hidden');
+            document.getElementById('m-sec-doa').classList.add('hidden');
+            document.getElementById('m-sec-forum').classList.add('hidden');
+            document.getElementById('m-sec-laporan').classList.add('hidden');
+
+            // Tampilkan section terpilih
+            if (tab === 'dashboard') {
+                document.getElementById('m-sec-dashboard').classList.remove('hidden');
+            } else if (tab === 'doa') {
+                document.getElementById('m-sec-doa').classList.remove('hidden');
+                switchDoaPageMember(currentDoaTabMember);
+            } else if (tab === 'forum') {
+                document.getElementById('m-sec-forum').classList.remove('hidden');
+                renderForumChatRoom('chat-messages-container');
+            } else if (tab === 'laporan') {
+                document.getElementById('m-sec-laporan').classList.remove('hidden');
+                renderMemberPhotoGallery();
+            }
         }
 
         function goToPublicHome() {
@@ -2034,9 +2071,15 @@
             container.innerHTML = '';
 
             if (currentRole === 'member') {
+                const btnClass = (tab) => activeMemberTab === tab 
+                    ? 'bg-emerald-900 font-bold px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap border border-emerald-600/50 shadow-inner' 
+                    : 'text-emerald-100 hover:text-white font-medium px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap transition';
+                
                 container.innerHTML = `
-                    <button onclick="switchRole('member')" class="bg-emerald-700 font-bold px-3 py-1 rounded-lg text-xs whitespace-nowrap"><i class="fa-solid fa-chart-pie mr-1"></i>Dashboard Member</button>
-                    <button onclick="switchRole('donatur')" class="text-emerald-200 hover:text-white font-medium px-3 py-1 rounded-lg text-xs whitespace-nowrap"><i class="fa-solid fa-globe mr-1"></i>Lihat Web Publik</button>
+                    <button onclick="switchMemberTab('dashboard')" class="${btnClass('dashboard')}"><i class="fa-solid fa-chart-pie mr-1.5"></i>Dashboard</button>
+                    <button onclick="switchMemberTab('doa')" class="${btnClass('doa')}"><i class="fa-solid fa-book-open mr-1.5"></i>Kitab Doa</button>
+                    <button onclick="switchMemberTab('forum')" class="${btnClass('forum')}"><i class="fa-solid fa-comments mr-1.5"></i>Forum & Riwayat</button>
+                    <button onclick="switchMemberTab('laporan')" class="${btnClass('laporan')}"><i class="fa-solid fa-file-invoice-dollar mr-1.5"></i>Transparansi & Foto</button>
                 `;
             } else if (currentRole === 'admin') {
                 const btnClass = (tab) => currentAdminTab === tab ? 'bg-emerald-900 font-bold px-3 py-1 rounded-lg text-xs whitespace-nowrap border border-emerald-600' : 'text-emerald-100 hover:text-white font-medium px-3 py-1 rounded-lg text-xs whitespace-nowrap';
